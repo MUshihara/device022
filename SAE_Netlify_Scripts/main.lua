@@ -1,5 +1,8 @@
+-- SAE GITHUB MASTER LOADER
+-- Repository: MUshihara/device022
+
 local BASE_URL =
-    "https://eclectic-praline-b61a46.netlify.app"
+    "https://raw.githubusercontent.com/MUshihara/device022/main/SAE_Netlify_Scripts"
 
 local LOAD_DELAY = 3
 
@@ -12,20 +15,22 @@ local FILES = {
 }
 
 local function loadModule(fileName)
+    -- Cache-buster helps ensure GitHub serves the newest file version.
     local url =
         BASE_URL
         .. "/"
         .. fileName
+        .. "?t="
+        .. tostring(os.time())
 
     print(
-        "[SAE LOADER] Fetching:",
+        "[SAE GITHUB LOADER] Fetching:",
         fileName
     )
 
     local ok,
         result =
         pcall(function()
-
             local source =
                 game:HttpGet(url)
 
@@ -50,7 +55,7 @@ local function loadModule(fileName)
 
     if not ok then
         warn(
-            "[SAE LOADER] "
+            "[SAE GITHUB LOADER] "
             .. fileName
             .. " FAILED: "
             .. tostring(result)
@@ -60,7 +65,7 @@ local function loadModule(fileName)
     end
 
     print(
-        "[SAE LOADER] Loaded:",
+        "[SAE GITHUB LOADER] Loaded:",
         fileName
     )
 
@@ -72,7 +77,7 @@ if not game:IsLoaded() then
 end
 
 print(
-    "[SAE LOADER] Starting | modules:",
+    "[SAE GITHUB LOADER] Starting | modules:",
     #FILES
 )
 
@@ -87,5 +92,5 @@ do
 end
 
 print(
-    "[SAE LOADER] All scripts finished loading."
+    "[SAE GITHUB LOADER] All scripts finished loading."
 )
